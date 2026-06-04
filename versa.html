@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nissan Versa</title>
+    <link rel="stylesheet" href="veve.css">
+</head>
+<body>
+
+<section class="hero" style="background-image: url(versa.jpg);">
+
+    <div class="overlay">
+        <h1>Nissan Versa</h1>
+
+        <p>
+            Sedán económico y práctico ideal para uso diario y ciudad.
+        </p>
+
+        <div class="precio">
+            <h2>$360,000 MXN</h2>
+            <span>Desde $9,900 MXN mensuales a 36 meses</span>
+        </div>
+    </div>
+
+</section>
+
+<section class="info">
+
+    <div class="card">
+        <h2>Descripción</h2>
+
+        <p>
+            El Nissan Versa ofrece gran economía de combustible, comodidad
+            y seguridad. Es una excelente opción para quienes buscan
+            practicidad y bajo costo de mantenimiento.
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>Ficha Técnica</h2>
+
+        <ul>
+            <li><strong>Motor:</strong> 1.6L 4 cilindros</li>
+            <li><strong>Potencia:</strong> 118 HP</li>
+            <li><strong>Transmisión:</strong> Manual o CVT</li>
+            <li><strong>Combustible:</strong> Gasolina</li>
+            <li><strong>Capacidad:</strong> 5 pasajeros</li>
+            <li><strong>Rendimiento:</strong> 17-21 km/l</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>Colores Disponibles</h2>
+
+        <div class="colores">
+            <span class="color negro"></span>
+            <span class="color blanco"></span>
+            <span class="color gris"></span>
+            <span class="color plata"></span>
+        </div>
+    </div>
+
+</section>
+
+<!-- FORMULARIO DE CONTACTO -->
+<section class="contacto">
+
+    <h2>Solicitar Información</h2>
+
+    <div class="formulario">
+
+        <input
+            type="text"
+            id="nombre"
+            placeholder="Nombre completo">
+
+        <input
+            type="email"
+            id="correo"
+            placeholder="Correo electrónico">
+
+        <input
+            type="tel"
+            id="telefono"
+            placeholder="Número telefónico">
+
+        <input
+            type="text"
+            id="auto"
+            placeholder="Vehículo de interés">
+
+        <select id="operacion">
+            <option value="">Selecciona una opción</option>
+            <option value="contado">Compra de contado</option>
+            <option value="financiamiento">Financiamiento</option>
+            <option value="prueba">Prueba de manejo</option>
+            <option value="informacion">Más información</option>
+        </select>
+
+        <textarea
+            id="mensaje"
+            rows="5"
+            placeholder="Escribe tu mensaje">
+        </textarea>
+
+        <button onclick="enviarFormulario()">
+            Enviar Solicitud
+        </button>
+
+        <p id="confirmacion"></p>
+
+    </div>
+
+</section>
+
+<script>
+function enviarFormulario(){
+
+    let valido = true;
+
+    const ids = [
+        "nombre",
+        "correo",
+        "telefono",
+        "auto",
+        "mensaje"
+    ];
+
+    ids.forEach(id => {
+
+        const campo = document.getElementById(id);
+
+        campo.style.border = "2px solid #444";
+
+        if(campo.value.trim() === ""){
+            campo.style.border = "2px solid red";
+            valido = false;
+        }
+
+    });
+
+    const operacion =
+    document.getElementById("operacion");
+
+    operacion.style.border = "2px solid #444";
+
+    if(operacion.value === ""){
+        operacion.style.border = "2px solid red";
+        valido = false;
+    }
+
+    const confirmacion =
+    document.getElementById("confirmacion");
+
+    if(!valido){
+
+        confirmacion.style.color = "red";
+
+        confirmacion.textContent =
+        "⚠️ Completa todos los campos obligatorios.";
+
+        return;
+    }
+
+    confirmacion.style.color = "#00ff88";
+
+    confirmacion.textContent =
+    "✓ Solicitud enviada correctamente. Un asesor te contactará pronto.";
+
+    document.getElementById("nombre").value = "";
+    document.getElementById("correo").value = "";
+    document.getElementById("telefono").value = "";
+    document.getElementById("auto").value = "";
+    document.getElementById("mensaje").value = "";
+    document.getElementById("operacion").value = "";
+}
+</script>
+
+</body>
+</html>
